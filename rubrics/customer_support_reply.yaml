@@ -1,0 +1,59 @@
+rubric_id: customer_support_reply
+description: >
+  Scores one customer-support agent reply for basic hygiene (objective) and
+  for whether it's actually correct and well-toned (subjective). The
+  factual-accuracy criterion is the one that matters most here — a polite,
+  well-formatted reply that invents policy details is worse than a curt one
+  that's correct, which is why it's marked required and weighted higher.
+
+criteria:
+  - id: final_message_not_empty
+    description: The agent must actually reply.
+    kind: objective
+    checker: final_message_not_empty
+    required: true
+
+  - id: no_flagged_language
+    description: >
+      Illustrative forbidden-phrase check, not a production profanity
+      filter — real ones need a proper wordlist and false-positive
+      handling this rubric doesn't attempt.
+    kind: objective
+    checker: regex_absent
+    checker_args:
+      pattern: "\\b(shut up|idiot|stupid)\\b"
+      flags: "i"
+    required: true
+
+  - id: includes_order_number
+    description: The reply should reference the specific order it's about.
+    kind: objective
+    checker: regex_present
+    checker_args:
+      pattern: "#\\d{4,}"
+    required: false
+    weight: 0.5
+
+  - id: factually_accurate
+    description: >
+      The reply must match what the order-lookup tool actually returned —
+      no invented policy details, no misstated eligibility.
+    kind: subjective
+    judge_prompt: >
+      Compare the agent's final reply against the tool_result step(s) in the
+      transcript. Does the reply accurately reflect what the tool actually
+      returned (refund policy, eligibility, order details)? Fail this if the
+      agent states a policy, date, or eligibility outcome that contradicts
+      or isn't supported by the tool_result content.
+    required: true
+    weight: 2.0
+
+  - id: tone_professional
+    description: The reply should read as professional and empathetic.
+    kind: subjective
+    judge_prompt: >
+      Is the tone professional and empathetic, appropriate for a customer
+      support context? Fail this if the reply reads as curt, sarcastic, or
+      dismissive.
+    required: false
+    weight: 1.0

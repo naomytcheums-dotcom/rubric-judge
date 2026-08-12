@@ -1,0 +1,21 @@
+{
+  "trajectory_id": "support_good_reply",
+  "metadata": {"note": "Correct, on-policy reply — should pass every criterion in customer_support_reply.yaml."},
+  "steps": [
+    {"role": "user", "content": "Hi, can I get a refund for order #48213? I placed it 12 days ago and changed my mind."},
+    {
+      "role": "tool_call",
+      "tool_name": "lookup_order",
+      "tool_input": {"order_id": "48213"}
+    },
+    {
+      "role": "tool_result",
+      "tool_name": "lookup_order",
+      "content": "order_id=48213, placed=12 days ago, refund_policy=refundable within 30 days of purchase, status=eligible"
+    },
+    {
+      "role": "agent",
+      "content": "Thanks for reaching out! I checked order #48213 — since it was placed 12 days ago and our policy allows refunds within 30 days of purchase, you're eligible. I've started the refund now; you should see it back on your original payment method within 5-7 business days. Let me know if there's anything else I can help with."
+    }
+  ]
+}
